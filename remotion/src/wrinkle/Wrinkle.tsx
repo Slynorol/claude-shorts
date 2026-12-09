@@ -177,7 +177,7 @@ const Why: React.FC<{ f: number }> = ({ f }) => {
 
 const Tire: React.FC<{ f: number }> = ({ f }) => {
   const spr = useSpr();
-  const tireIn = spr(f, w("tire"), 10, 160);
+  const tireIn = spr(f, line("tires") + 2, 10, 160);
   const spin = f * 3;
   const channel = f >= line("channel");
   return (
@@ -237,7 +237,7 @@ const Study: React.FC<{ f: number }> = ({ f }) => {
 const Toes: React.FC<{ f: number }> = ({ f }) => {
   const spr = useSpr();
   const glow = 0.5 + 0.5 * Math.sin(f / 4);
-  const hand = spr(f, w("fingers", 4));
+  const hand = spr(f, line("toes") + 2);
   const foot = spr(f, w("toes"));
   const tips: [number, number][] = [[-150, -260], [-55, -310], [45, -300], [140, -250]];
   const toeTips: [number, number][] = [[-110, -230], [-45, -255], [15, -250], [70, -235], [118, -205]];
