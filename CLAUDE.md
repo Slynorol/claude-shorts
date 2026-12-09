@@ -48,10 +48,12 @@ Pipeline stores intermediate files in `$SHORTS_TMP` (defaults to `/tmp/claude-sh
 
 Code-animated shorts (no source video) live in `remotion/src/<name>/` as their own compositions (`KnuckleShort`, `BrainFreeze`, `Yawn`, `Wrinkle`, `Sneeze`, `Tickle`). Shared pieces (background, captions, bursts, retimer) are in `remotion/src/animated/parts.tsx`.
 
-**Voiceover: use Kokoro TTS, voice `bm_george`** (the default of `scripts/voiceover.py`). Do not use Chatterbox unless the user asks for it again (`--engine chatterbox`). Do not clone real people's voices.
+**Voiceover: use Edge TTS** (`--engine edge`, the default of `scripts/voiceover.py`; voice `en-US-GuyNeural`, rate `+10%`). Do not use Chatterbox or Kokoro unless the user asks (`--engine kokoro` / `--engine chatterbox`). Do not clone real people's voices.
+
+Edge TTS streams over a WebSocket to `speech.platform.bing.com`. Claude Code cloud sessions' network proxy does not support WebSockets, so run voice generation on a machine with a direct internet connection (the user's computer); do not silently fall back to another engine.
 
 ```bash
-pip install kokoro-onnx soundfile faster-whisper "av<14"
+pip install edge-tts soundfile faster-whisper "av<14"
 python3 scripts/voiceover.py --lines remotion/src/<name>/script.json \
   --audio-out remotion/public/<name>/voice.mp3 --data-dir remotion/src/<name>
 ```

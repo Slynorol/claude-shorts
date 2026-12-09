@@ -3,7 +3,10 @@
 Generate a narrator voiceover for animated shorts.
 
 Engines:
-  kokoro (default)  Kokoro TTS, voice bm_george. Fast on CPU, stable delivery.
+  edge (default)    Microsoft Edge neural voices via the edge-tts package
+                    (voice en-US-GuyNeural). Needs a direct internet connection:
+                    it streams over a WebSocket, which some proxies block.
+  kokoro            Kokoro TTS, voice bm_george. Runs offline on CPU.
   chatterbox        Chatterbox TTS cloned from a reference clip. More expressive
                     but slow on CPU and occasionally drops or invents words.
 
@@ -23,8 +26,11 @@ Outputs:
   <data-dir>/words.json    [{text, start, end}] word timings for captions
 
 Options:
-  --engine NAME       kokoro (default) or chatterbox
-  --voice NAME        kokoro voice (default bm_george)
+  --engine NAME       edge (default), kokoro or chatterbox
+  --voice NAME        voice name (default: en-US-GuyNeural for edge, bm_george for kokoro)
+                      list Edge voices with: edge-tts --list-voices
+  --rate PCT          edge speaking rate, e.g. +10% (default +10%)
+  --pitch HZ          edge pitch shift, e.g. +0Hz (default +0Hz)
   --speed F           kokoro speaking speed (default 1.15)
   --kokoro-dir DIR    where the Kokoro model files live; downloaded if missing
                       (default: $KOKORO_DIR or ~/.cache/kokoro)
@@ -82,6 +88,24 @@ KOKORO_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/mode
 KOKORO_FILES = ("kokoro-v1.0.onnx", "voices-v1.0.bin")
 
 
+def edge_engine(args):
+    import asyncio
+    import edge_tts
+    import soundfile as sf
+
+    voice = args.voice or "en-US-GuyNeural"
+    tmp = tempfile.mkdtemp(prefix="edge-")
+
+    def gen(text: str, seed: int):
+        mp3, wav = os.path.join(tmp, "line.mp3"), os.path.join(tmp, "line.wav")
+        asyncio.run(edge_tts.Communicate(text, voice, rate=args.rate, pitch=args.pitch).save(mp3))
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-ac", "1", "-ar", "24000", wav], check=True)
+        data, sr = sf.read(wav, dtype="float32")
+        return data, sr
+
+    return gen, 1  # same text gives the same audio
+
+
 def kokoro_engine(args):
     import urllib.request
     from kokoro_onnx import Kokoro
@@ -94,10 +118,11 @@ def kokoro_engine(args):
             print(f"Downloading {name} ...", file=sys.stderr)
             urllib.request.urlretrieve(KOKORO_URL + name, path)
     k = Kokoro(os.path.join(d, KOKORO_FILES[0]), os.path.join(d, KOKORO_FILES[1]))
-    lang = "en-gb" if args.voice.startswith("b") else "en-us"
+    voice = args.voice or "bm_george"
+    lang = "en-gb" if voice.startswith("b") else "en-us"
 
     def gen(text: str, seed: int):
-        wav, sr = k.create(text, voice=args.voice, speed=args.speed, lang=lang)
+        wav, sr = k.create(text, voice=voice, speed=args.speed, lang=lang)
         return np.asarray(wav, dtype=np.float32), sr
 
     return gen, 1  # deterministic: retrying gives the same audio
@@ -123,8 +148,10 @@ def main() -> None:
     ap.add_argument("--lines", required=True)
     ap.add_argument("--audio-out", required=True)
     ap.add_argument("--data-dir", required=True)
-    ap.add_argument("--engine", choices=["kokoro", "chatterbox"], default="kokoro")
-    ap.add_argument("--voice", default="bm_george")
+    ap.add_argument("--engine", choices=["edge", "kokoro", "chatterbox"], default="edge")
+    ap.add_argument("--voice", default=None)
+    ap.add_argument("--rate", default="+10%")
+    ap.add_argument("--pitch", default="+0Hz")
     ap.add_argument("--speed", type=float, default=1.15)
     ap.add_argument("--kokoro-dir", default=os.environ.get("KOKORO_DIR", "~/.cache/kokoro"))
     ap.add_argument("--ref", default=os.path.join(ROOT, "assets/voices/narrator_ref.wav"))
@@ -139,7 +166,8 @@ def main() -> None:
     from faster_whisper import WhisperModel
 
     lines = json.load(open(args.lines))
-    gen, retries = (kokoro_engine if args.engine == "kokoro" else chatterbox_engine)(args)
+    engines = {"edge": edge_engine, "kokoro": kokoro_engine, "chatterbox": chatterbox_engine}
+    gen, retries = engines[args.engine](args)
     asr = WhisperModel("small.en", device="cpu", compute_type="int8")
     sr = 24000
 
