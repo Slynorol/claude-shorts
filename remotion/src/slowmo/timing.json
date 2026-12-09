@@ -1,0 +1,71 @@
+{
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Ever noticed time seems to slow down when something scary happens?",
+   "start": 0.0,
+   "dur": 3.212
+  },
+  {
+   "key": "q",
+   "text": "Scientists wanted to know if that's real,",
+   "start": 3.332,
+   "dur": 1.756
+  },
+  {
+   "key": "drop",
+   "text": "so they dropped volunteers off a one hundred foot tower, into a net.",
+   "start": 5.207,
+   "dur": 3.18
+  },
+  {
+   "key": "watch",
+   "text": "Each one wore a wrist display flashing numbers too fast to read.",
+   "start": 8.507,
+   "dur": 2.987
+  },
+  {
+   "key": "test",
+   "text": "If time really slowed down, they'd be able to read them mid-fall.",
+   "start": 11.614,
+   "dur": 2.961
+  },
+  {
+   "key": "result",
+   "text": "They couldn't.",
+   "start": 14.695,
+   "dur": 0.644
+  },
+  {
+   "key": "guess",
+   "text": "But when asked how long the fall lasted, they guessed about a third longer than it really was.",
+   "start": 15.459,
+   "dur": 4.233
+  },
+  {
+   "key": "memory",
+   "text": "Time doesn't slow down. Your memory plays a trick.",
+   "start": 19.812,
+   "dur": 2.442
+  },
+  {
+   "key": "amygdala",
+   "text": "In danger, a part of your brain called the amygdala records everything in extra detail,",
+   "start": 22.375,
+   "dur": 4.486
+  },
+  {
+   "key": "replay",
+   "text": "so when you replay it, it feels like it lasted longer.",
+   "start": 26.981,
+   "dur": 2.493
+  },
+  {
+   "key": "end",
+   "text": "Your brain turns scary moments into slow motion, after they're over.",
+   "start": 29.594,
+   "dur": 3.367
+  }
+ ],
+ "total": 33.081
+}

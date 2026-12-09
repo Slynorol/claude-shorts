@@ -1,5 +1,5 @@
 import React from "react";
-import { interpolate, spring, useVideoConfig, random } from "remotion";
+import { interpolate, spring, useVideoConfig, random, Sequence, Audio, staticFile } from "remotion";
 import wordsData from "./words.json";
 
 export const FPS = 30;
@@ -166,7 +166,11 @@ export const Burst: React.FC<{ f: number; start: number; x: number; y: number; s
 
 export const BigText: React.FC<{
   text: string; x: number; y: number; size: number; color?: string; s?: number; rot?: number; opacity?: number;
-}> = ({ text, x, y, size, color = "#fff", s = 1, rot = 0, opacity = 1 }) => (
+}> = ({ text, x, y, size: wanted, color = "#fff", s = 1, rot = 0, opacity = 1 }) => {
+  // Shrink headlines that would run off the 1080px frame (Montserrat 800 caps ~0.74em per char).
+  const room = 2 * Math.min(x, 1080 - x) - 70;
+  const size = Math.min(wanted, room / (Math.max(text.length, 1) * 0.74));
+  return (
   <div
     style={{
       position: "absolute", left: x, top: y, transform: `translate(-50%, -50%) scale(${s}) rotate(${rot}deg)`,
@@ -177,7 +181,8 @@ export const BigText: React.FC<{
   >
     {text}
   </div>
-);
+  );
+};
 
 export const Label: React.FC<{ text: string; x: number; y: number; s: number; color: string }> = ({ text, x, y, s, color }) => (
   <div
@@ -316,8 +321,52 @@ export const SceneCut: React.FC<{ f: number; start: number; children: React.Reac
   const spr = useSpr();
   const p = spr(f, start, 14, 200);
   return (
-    <div style={{ position: "absolute", inset: 0, transform: `scale(${1.18 - 0.18 * p})`, opacity: Math.min(1, (f - start + 1) / 3) }}>
+    <div style={{ position: "absolute", inset: 0, transform: `scale(${1.12 - 0.12 * p})`}}>
       {children}
     </div>
+  );
+};
+
+/* ------------------------------------------------------------------ */
+/* Sound effects (remotion/public/sfx, made by scripts/make_sfx.py)    */
+/* ------------------------------------------------------------------ */
+
+export type SfxName =
+  | "impact" | "boom" | "riser" | "whoosh" | "swoosh" | "pop" | "ding" | "buzz" | "tick" | "heartbeat" | "sparkle";
+
+const SFX_LEN: Record<SfxName, number> = {
+  impact: 1.9, boom: 2.4, riser: 1.2, whoosh: 0.5, swoosh: 0.2, pop: 0.15, ding: 1.9, buzz: 0.5, tick: 0.05, heartbeat: 0.9, sparkle: 1.7,
+};
+
+/** Play an effect so that it *lands* on frame `at` (risers start early and peak on `at`). */
+export const Sfx: React.FC<{ name: SfxName; at: number; volume?: number }> = ({ name, at, volume = 0.7 }) => {
+  const lead = name === "riser" ? T(SFX_LEN.riser) : name === "whoosh" ? 5 : 0;
+  const from = Math.max(0, at - lead);
+  return (
+    <Sequence from={from} durationInFrames={T(SFX_LEN[name]) + 2} layout="none">
+      <Audio src={staticFile(`sfx/${name}.mp3`)} volume={volume} />
+    </Sequence>
+  );
+};
+
+/** Radial speed lines that burst out on an impact frame (no full-screen flash). */
+export const SpeedLines: React.FC<{ f: number; start: number; cx?: number; cy?: number; color?: string }> = ({
+  f, start, cx = 540, cy = 860, color = "#ffffff",
+}) => {
+  const t = f - start;
+  if (t < 0 || t > 12) return null;
+  const p = t / 12;
+  return (
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      {new Array(28).fill(0).map((_, i) => {
+        const a = (i / 28) * Math.PI * 2 + random(`sl${start}${i}`) * 0.2;
+        const r1 = 520 + p * 300 + random(`slr${i}`) * 120;
+        const r2 = r1 + 240;
+        return (
+          <line key={i} x1={cx + Math.cos(a) * r1} y1={cy + Math.sin(a) * r1} x2={cx + Math.cos(a) * r2} y2={cy + Math.sin(a) * r2}
+            stroke={color} strokeWidth={10 * (1 - p)} strokeLinecap="round" opacity={0.7 * (1 - p)} />
+        );
+      })}
+    </svg>
   );
 };

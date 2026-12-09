@@ -7,6 +7,9 @@ import { Yawn, YAWN_TOTAL_FRAMES } from "./yawn/Yawn";
 import { Wrinkle, WRINKLE_TOTAL_FRAMES } from "./wrinkle/Wrinkle";
 import { Sneeze, SNEEZE_TOTAL_FRAMES } from "./sneeze/Sneeze";
 import { Tickle, TICKLE_TOTAL_FRAMES } from "./tickle/Tickle";
+import { Goosebumps, GOOSE_TOTAL_FRAMES } from "./goosebumps/Goosebumps";
+import { Stomach, STOMACH_TOTAL_FRAMES } from "./stomach/Stomach";
+import { SlowMo, SLOWMO_TOTAL_FRAMES } from "./slowmo/SlowMo";
 
 export const Root: React.FC = () => {
   return (
@@ -89,6 +92,9 @@ export const Root: React.FC = () => {
         fps={30}
         durationInFrames={TICKLE_TOTAL_FRAMES}
       />
+      <Composition id="Goosebumps" component={Goosebumps} width={1080} height={1920} fps={30} durationInFrames={GOOSE_TOTAL_FRAMES} />
+      <Composition id="Stomach" component={Stomach} width={1080} height={1920} fps={30} durationInFrames={STOMACH_TOTAL_FRAMES} />
+      <Composition id="SlowMo" component={SlowMo} width={1080} height={1920} fps={30} durationInFrames={SLOWMO_TOTAL_FRAMES} />
     </>
   );
 };

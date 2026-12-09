@@ -1,0 +1,77 @@
+{
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Your stomach acid can break down a steak. And your stomach is made of meat.",
+   "start": 0.0,
+   "dur": 3.463
+  },
+  {
+   "key": "why",
+   "text": "So why doesn't it digest itself?",
+   "start": 3.583,
+   "dur": 1.621
+  },
+  {
+   "key": "mucus",
+   "text": "Its walls are coated in a thick layer of slimy mucus,",
+   "start": 5.324,
+   "dur": 2.661
+  },
+  {
+   "key": "bicarb",
+   "text": "packed with a chemical that neutralizes acid before it can touch you.",
+   "start": 8.104,
+   "dur": 3.333
+  },
+  {
+   "key": "replace",
+   "text": "And the cells lining your stomach get replaced every few days, before the damage adds up.",
+   "start": 11.558,
+   "dur": 4.249
+  },
+  {
+   "key": "ulcer",
+   "text": "When that shield breaks down, the acid starts burning holes. That's an ulcer.",
+   "start": 15.927,
+   "dur": 3.551
+  },
+  {
+   "key": "blame",
+   "text": "For decades, doctors blamed ulcers on stress and spicy food.",
+   "start": 19.598,
+   "dur": 3.169
+  },
+  {
+   "key": "marshall",
+   "text": "Then in 1984, a doctor named Barry Marshall drank a cup of bacteria to prove them wrong.",
+   "start": 22.887,
+   "dur": 5.034
+  },
+  {
+   "key": "sick",
+   "text": "Within days, his stomach was inflamed.",
+   "start": 28.041,
+   "dur": 1.812
+  },
+  {
+   "key": "proof",
+   "text": "The bacteria were weakening the shield.",
+   "start": 29.973,
+   "dur": 1.53
+  },
+  {
+   "key": "nobel",
+   "text": "He won the Nobel Prize for it.",
+   "start": 31.623,
+   "dur": 1.345
+  },
+  {
+   "key": "end",
+   "text": "Never underestimate a doctor with a point to prove.",
+   "start": 33.088,
+   "dur": 2.662
+  }
+ ],
+ "total": 35.869
+}

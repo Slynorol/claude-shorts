@@ -22,7 +22,7 @@ const Cut: React.FC<{ f: number; start: number; children: React.ReactNode }> = (
   const spr = useSpr();
   const p = spr(f, start, 14, 200);
   return (
-    <AbsoluteFill style={{ transform: `scale(${1.18 - 0.18 * p})`, opacity: Math.min(1, (f - start + 1) / 3) }}>
+    <AbsoluteFill style={{ transform: `scale(${1.12 - 0.12 * p})`}}>
       {children}
     </AbsoluteFill>
   );
