@@ -1,0 +1,77 @@
+{
+ "lines": [
+  {
+   "key": "hook",
+   "text": "You're about to yawn, and there's nothing you can do about it.",
+   "start": 0.0,
+   "dur": 3.058
+  },
+  {
+   "key": "oxygen",
+   "text": "For years, scientists thought yawning was your body grabbing extra oxygen.",
+   "start": 3.198,
+   "dur": 4.554
+  },
+  {
+   "key": "test",
+   "text": "But when people breathed pure oxygen, they yawned just as much.",
+   "start": 7.892,
+   "dur": 3.797
+  },
+  {
+   "key": "theory",
+   "text": "So the leading theory now is much weirder.",
+   "start": 11.828,
+   "dur": 2.522
+  },
+  {
+   "key": "ac",
+   "text": "A yawn is an air conditioner for your brain.",
+   "start": 14.491,
+   "dur": 2.649
+  },
+  {
+   "key": "jaw",
+   "text": "Your jaw stretches wide, pumping blood through your skull,",
+   "start": 17.279,
+   "dur": 3.24
+  },
+  {
+   "key": "air",
+   "text": "while a huge gulp of cool air chills the blood heading to your brain.",
+   "start": 20.66,
+   "dur": 4.059
+  },
+  {
+   "key": "cold",
+   "text": "In one study, people holding a cold pack to their forehead caught way fewer yawns.",
+   "start": 24.859,
+   "dur": 4.888
+  },
+  {
+   "key": "spread",
+   "text": "And yawns spread. Just seeing one can set you off.",
+   "start": 29.887,
+   "dur": 2.946
+  },
+  {
+   "key": "dog",
+   "text": "Even dogs can catch yawns from their owners.",
+   "start": 32.973,
+   "dur": 2.767
+  },
+  {
+   "key": "womb",
+   "text": "You were yawning before you were even born.",
+   "start": 35.881,
+   "dur": 2.316
+  },
+  {
+   "key": "end",
+   "text": "So... did you yawn yet?",
+   "start": 38.337,
+   "dur": 1.529
+  }
+ ],
+ "total": 40.006
+}

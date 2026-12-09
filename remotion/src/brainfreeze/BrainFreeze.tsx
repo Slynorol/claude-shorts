@@ -29,7 +29,7 @@ const Cut: React.FC<{ f: number; start: number; children: React.ReactNode }> = (
 /* ------------------------------------------------------------------ */
 /* Extra gradients                                                     */
 /* ------------------------------------------------------------------ */
-const BFDefs: React.FC = () => (
+export const BFDefs: React.FC = () => (
   <defs>
     <radialGradient id="brain" cx="45%" cy="40%" r="65%">
       <stop offset="0%" stopColor="#ffc4d6" />
@@ -71,7 +71,7 @@ const HEAD =
   "C 905 790 880 800 850 800 L 855 860 C 858 880 840 885 835 890 C 850 905 855 920 845 935 " +
   "C 830 960 835 990 810 1020 C 770 1060 720 1060 690 1060 L 700 1250 Z";
 
-const Brain: React.FC<{ cx: number; cy: number; s?: number; red?: number; frozen?: number; jitter?: number }> = ({
+export const Brain: React.FC<{ cx: number; cy: number; s?: number; red?: number; frozen?: number; jitter?: number }> = ({
   cx, cy, s = 1, red = 0, frozen = 0, jitter = 0,
 }) => (
   <g transform={`translate(${cx + jitter} ${cy}) scale(${s})`}>

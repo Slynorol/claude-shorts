@@ -3,6 +3,7 @@ import { ShortVideo } from "./ShortVideo";
 import { ShortVideoPropsSchema } from "./types";
 import { KnuckleShort, TOTAL_FRAMES } from "./animated/KnuckleShort";
 import { BrainFreeze, BF_TOTAL_FRAMES } from "./brainfreeze/BrainFreeze";
+import { Yawn, YAWN_TOTAL_FRAMES } from "./yawn/Yawn";
 
 export const Root: React.FC = () => {
   return (
@@ -52,6 +53,14 @@ export const Root: React.FC = () => {
         height={1920}
         fps={30}
         durationInFrames={BF_TOTAL_FRAMES}
+      />
+      <Composition
+        id="Yawn"
+        component={Yawn}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={YAWN_TOTAL_FRAMES}
       />
     </>
   );
