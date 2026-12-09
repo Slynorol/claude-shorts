@@ -3,7 +3,7 @@
 Generate a narrator voiceover for animated shorts.
 
 Engines:
-  kokoro (default)  Kokoro TTS, voice af_heart at speed 1.12. Runs offline on CPU, fast.
+  kokoro (default)  Kokoro TTS, voice af_heart at speed 1.25. Runs offline on CPU, fast.
   chatterbox        Chatterbox TTS cloned from a reference clip. Expressive.
                     --model original (default): supports --exaggeration, ~20s per line on CPU.
                     --model turbo: ~3x faster, but ignores --exaggeration/--cfg.
@@ -34,7 +34,7 @@ Options:
                       list Edge voices with: edge-tts --list-voices
   --rate PCT          edge speaking rate, e.g. +10% (default +10%)
   --pitch HZ          edge pitch shift, e.g. +0Hz (default +0Hz)
-  --speed F           kokoro speaking speed (default 1.12)
+  --speed F           kokoro speaking speed (default 1.25)
   --kokoro-dir DIR    where the Kokoro model files live; downloaded if missing
                       (default: $KOKORO_DIR or ~/.cache/kokoro)
   --ref PATH          chatterbox reference voice clip (default: assets/voices/narrator_ref.wav)
@@ -169,7 +169,7 @@ def main() -> None:
     ap.add_argument("--voice", default=None)
     ap.add_argument("--rate", default="+10%")
     ap.add_argument("--pitch", default="+0Hz")
-    ap.add_argument("--speed", type=float, default=1.12)
+    ap.add_argument("--speed", type=float, default=1.25)
     ap.add_argument("--kokoro-dir", default=os.environ.get("KOKORO_DIR", "~/.cache/kokoro"))
     ap.add_argument("--ref", default=os.path.join(ROOT, "assets/voices/narrator_ref.wav"))
     ap.add_argument("--exaggeration", type=float, default=1.0)
