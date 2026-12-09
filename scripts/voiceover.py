@@ -3,12 +3,14 @@
 Generate a narrator voiceover for animated shorts.
 
 Engines:
-  edge (default)    Microsoft Edge neural voices via the edge-tts package
+  chatterbox (default)  Chatterbox TTS cloned from a reference clip. Expressive.
+                    --model original (default): supports --exaggeration, ~20s per line on CPU.
+                    --model turbo: ~3x faster, but ignores --exaggeration/--cfg.
+                    Lines are regenerated if Whisper hears different words.
+  edge              Microsoft Edge neural voices via the edge-tts package
                     (voice en-US-GuyNeural). Needs a direct internet connection:
                     it streams over a WebSocket, which some proxies block.
   kokoro            Kokoro TTS, voice bm_george. Runs offline on CPU.
-  chatterbox        Chatterbox TTS cloned from a reference clip. More expressive
-                    but slow on CPU and occasionally drops or invents words.
 
 Every line is generated separately, transcribed back with faster-whisper and
 (for chatterbox) regenerated if the words do not match the script. The lines are then joined, mastered for a punchy,
@@ -26,7 +28,8 @@ Outputs:
   <data-dir>/words.json    [{text, start, end}] word timings for captions
 
 Options:
-  --engine NAME       edge (default), kokoro or chatterbox
+  --engine NAME       chatterbox (default), edge or kokoro
+  --model NAME        chatterbox model: original (default) or turbo
   --voice NAME        voice name (default: en-US-GuyNeural for edge, bm_george for kokoro)
                       list Edge voices with: edge-tts --list-voices
   --rate PCT          edge speaking rate, e.g. +10% (default +10%)
@@ -130,14 +133,27 @@ def kokoro_engine(args):
 
 def chatterbox_engine(args):
     import torch
-    from chatterbox.tts import ChatterboxTTS
 
     device = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
-    tts = ChatterboxTTS.from_pretrained(device=device)
+    if device == "cpu":
+        torch.set_num_threads(os.cpu_count() or 4)
+    if args.model == "turbo":
+        from chatterbox.tts_turbo import ChatterboxTurboTTS
+
+        tts = ChatterboxTurboTTS.from_pretrained(device=device)
+        # norm_loudness=False: its float64 loudness path crashes on CPU; we master later anyway.
+        tts.prepare_conditionals(args.ref, norm_loudness=False)
+        kwargs = {"norm_loudness": False}
+    else:
+        from chatterbox.tts import ChatterboxTTS
+
+        tts = ChatterboxTTS.from_pretrained(device=device)
+        tts.prepare_conditionals(args.ref, exaggeration=args.exaggeration)  # once, not per line
+        kwargs = {"exaggeration": args.exaggeration, "cfg_weight": args.cfg}
 
     def gen(text: str, seed: int):
         torch.manual_seed(seed)
-        wav = tts.generate(text, audio_prompt_path=args.ref, exaggeration=args.exaggeration, cfg_weight=args.cfg)
+        wav = tts.generate(text, **kwargs)
         return wav.squeeze(0).cpu().numpy(), tts.sr
 
     return gen, args.retries
@@ -148,7 +164,8 @@ def main() -> None:
     ap.add_argument("--lines", required=True)
     ap.add_argument("--audio-out", required=True)
     ap.add_argument("--data-dir", required=True)
-    ap.add_argument("--engine", choices=["edge", "kokoro", "chatterbox"], default="edge")
+    ap.add_argument("--engine", choices=["chatterbox", "edge", "kokoro"], default="chatterbox")
+    ap.add_argument("--model", choices=["original", "turbo"], default="original")
     ap.add_argument("--voice", default=None)
     ap.add_argument("--rate", default="+10%")
     ap.add_argument("--pitch", default="+0Hz")
