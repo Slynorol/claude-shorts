@@ -48,10 +48,10 @@ Pipeline stores intermediate files in `$SHORTS_TMP` (defaults to `/tmp/claude-sh
 
 Code-animated shorts (no source video) live in `remotion/src/<name>/` as their own compositions (`KnuckleShort`, `BrainFreeze`, `Yawn`, `Wrinkle`, `Sneeze`, `Tickle`). Shared pieces (background, captions, bursts, retimer) are in `remotion/src/animated/parts.tsx`.
 
-**Voiceover: use Chatterbox TTS** (`--engine chatterbox`, the default of `scripts/voiceover.py`), reference voice `assets/voices/narrator_ref.wav` (synthetic), exaggeration 1.0. `--model turbo` is ~3x faster on CPU but ignores exaggeration. Edge (`--engine edge`, needs a direct connection, not available in cloud sessions) and Kokoro (`--engine kokoro`) remain as options. Do not clone real people's voices.
+**Voiceover: use Kokoro TTS, voice `af_heart`, speed 1.12** (the defaults of `scripts/voiceover.py`; the voice of the BrainFreeze short). Do not switch engine or voice unless the user asks. Other options: `--engine chatterbox` (`--model turbo` for ~3x speed), `--engine edge` (needs a direct connection, not available in cloud sessions). Do not clone real people's voices.
 
 ```bash
-pip install chatterbox-tts soundfile faster-whisper "av<14"
+pip install kokoro-onnx soundfile faster-whisper "av<14"
 python3 scripts/voiceover.py --lines remotion/src/<name>/script.json \
   --audio-out remotion/public/<name>/voice.mp3 --data-dir remotion/src/<name>
 ```

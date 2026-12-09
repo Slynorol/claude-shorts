@@ -3,14 +3,14 @@
 Generate a narrator voiceover for animated shorts.
 
 Engines:
-  chatterbox (default)  Chatterbox TTS cloned from a reference clip. Expressive.
+  kokoro (default)  Kokoro TTS, voice af_heart at speed 1.12. Runs offline on CPU, fast.
+  chatterbox        Chatterbox TTS cloned from a reference clip. Expressive.
                     --model original (default): supports --exaggeration, ~20s per line on CPU.
                     --model turbo: ~3x faster, but ignores --exaggeration/--cfg.
                     Lines are regenerated if Whisper hears different words.
   edge              Microsoft Edge neural voices via the edge-tts package
                     (voice en-US-GuyNeural). Needs a direct internet connection:
                     it streams over a WebSocket, which some proxies block.
-  kokoro            Kokoro TTS, voice bm_george. Runs offline on CPU.
 
 Every line is generated separately, transcribed back with faster-whisper and
 (for chatterbox) regenerated if the words do not match the script. The lines are then joined, mastered for a punchy,
@@ -28,13 +28,13 @@ Outputs:
   <data-dir>/words.json    [{text, start, end}] word timings for captions
 
 Options:
-  --engine NAME       chatterbox (default), edge or kokoro
+  --engine NAME       kokoro (default), chatterbox or edge
   --model NAME        chatterbox model: original (default) or turbo
-  --voice NAME        voice name (default: en-US-GuyNeural for edge, bm_george for kokoro)
+  --voice NAME        voice name (default: af_heart for kokoro, en-US-GuyNeural for edge)
                       list Edge voices with: edge-tts --list-voices
   --rate PCT          edge speaking rate, e.g. +10% (default +10%)
   --pitch HZ          edge pitch shift, e.g. +0Hz (default +0Hz)
-  --speed F           kokoro speaking speed (default 1.15)
+  --speed F           kokoro speaking speed (default 1.12)
   --kokoro-dir DIR    where the Kokoro model files live; downloaded if missing
                       (default: $KOKORO_DIR or ~/.cache/kokoro)
   --ref PATH          chatterbox reference voice clip (default: assets/voices/narrator_ref.wav)
@@ -121,7 +121,7 @@ def kokoro_engine(args):
             print(f"Downloading {name} ...", file=sys.stderr)
             urllib.request.urlretrieve(KOKORO_URL + name, path)
     k = Kokoro(os.path.join(d, KOKORO_FILES[0]), os.path.join(d, KOKORO_FILES[1]))
-    voice = args.voice or "bm_george"
+    voice = args.voice or "af_heart"
     lang = "en-gb" if voice.startswith("b") else "en-us"
 
     def gen(text: str, seed: int):
@@ -164,12 +164,12 @@ def main() -> None:
     ap.add_argument("--lines", required=True)
     ap.add_argument("--audio-out", required=True)
     ap.add_argument("--data-dir", required=True)
-    ap.add_argument("--engine", choices=["chatterbox", "edge", "kokoro"], default="chatterbox")
+    ap.add_argument("--engine", choices=["kokoro", "chatterbox", "edge"], default="kokoro")
     ap.add_argument("--model", choices=["original", "turbo"], default="original")
     ap.add_argument("--voice", default=None)
     ap.add_argument("--rate", default="+10%")
     ap.add_argument("--pitch", default="+0Hz")
-    ap.add_argument("--speed", type=float, default=1.15)
+    ap.add_argument("--speed", type=float, default=1.12)
     ap.add_argument("--kokoro-dir", default=os.environ.get("KOKORO_DIR", "~/.cache/kokoro"))
     ap.add_argument("--ref", default=os.path.join(ROOT, "assets/voices/narrator_ref.wav"))
     ap.add_argument("--exaggeration", type=float, default=1.0)
