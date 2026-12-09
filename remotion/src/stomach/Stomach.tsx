@@ -317,7 +317,6 @@ export const Stomach: React.FC = () => {
       <Audio src={staticFile("stomach/voice.mp3")} />
       <Audio src={staticFile("sfx/bed.mp3")} volume={0.16} />
       {cuts.map((c) => <Sfx key={`w${c}`} name="whoosh" at={c} volume={0.45} />)}
-      <Sfx name="boom" at={0} volume={0.7} />
       {[0, 8, 16, 24].map((d) => <Sfx key={`b${d}`} name="pop" at={w("steak") + d} volume={0.4} />)}
       <Sfx name="riser" at={w("meat")} volume={0.5} />
       <Sfx name="impact" at={w("meat")} volume={0.85} />
@@ -327,14 +326,10 @@ export const Stomach: React.FC = () => {
       <Sfx name="pop" at={w("replaced")} />
       <Sfx name="tick" at={w("days")} />
       <Sfx name="heartbeat" at={w("breaks")} volume={0.6} />
-      <Sfx name="impact" at={w("ulcer")} volume={0.85} />
       <Sfx name="buzz" at={w("stress")} volume={0.35} />
       <Sfx name="buzz" at={w("spicy")} volume={0.35} />
-      <Sfx name="riser" at={w("1984")} volume={0.5} />
-      <Sfx name="impact" at={w("1984")} volume={0.7} />
       <Sfx name="pop" at={w("drank") + 6} />
       <Sfx name="heartbeat" at={w("inflamed") - 6} volume={0.6} />
-      <Sfx name="impact" at={w("weakening")} volume={0.6} />
       <Sfx name="riser" at={w("nobel")} volume={0.55} />
       <Sfx name="boom" at={w("nobel")} volume={0.7} />
       <Sfx name="sparkle" at={w("nobel") + 4} volume={0.6} />

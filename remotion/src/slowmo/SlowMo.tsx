@@ -304,22 +304,17 @@ export const SlowMo: React.FC = () => {
       <Audio src={staticFile("sfx/bed.mp3")} volume={0.15} />
       {cuts.map((c) => <Sfx key={`w${c}`} name="whoosh" at={c} volume={0.45} />)}
       <Sfx name="heartbeat" at={2} volume={0.7} />
-      <Sfx name="boom" at={w("slow")} volume={0.6} />
       <Sfx name="heartbeat" at={w("scary")} volume={0.6} />
       <Sfx name="swoosh" at={w("real")} />
       <Sfx name="riser" at={w("net")} volume={0.6} />
       <Sfx name="impact" at={w("net")} volume={0.9} />
       {flicker.map((t) => <Sfx key={`t${t}`} name="tick" at={t} volume={0.45} />)}
-      <Sfx name="riser" at={w("couldn't")} volume={0.5} />
       <Sfx name="buzz" at={w("couldn't")} volume={0.5} />
-      <Sfx name="impact" at={w("couldn't")} volume={0.6} />
       <Sfx name="pop" at={w("fall")} />
       <Sfx name="swoosh" at={w("third")} />
       <Sfx name="ding" at={w("third") + 4} volume={0.5} />
-      <Sfx name="impact" at={w("memory")} volume={0.7} />
       <Sfx name="sparkle" at={w("amygdala")} volume={0.5} />
       <Sfx name="swoosh" at={w("replay")} />
-      <Sfx name="boom" at={w("motion")} volume={0.6} />
     </AbsoluteFill>
   );
 };

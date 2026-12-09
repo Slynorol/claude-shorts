@@ -345,13 +345,9 @@ export const Goosebumps: React.FC = () => {
       {cuts.map((c) => <Sfx key={`w${c}`} name="whoosh" at={c} volume={0.45} />)}
       <Sfx name="boom" at={0} volume={0.8} />
       <Sfx name="swoosh" at={w("leftover")} />
-      <Sfx name="impact" at={w("ancestors")} volume={0.7} />
       <Sfx name="tick" at={w("pull")} volume={0.6} />
       <Sfx name="pop" at={w("pull") + 3} />
       <Sfx name="sparkle" at={w("fluffs")} volume={0.5} />
-      <Sfx name="riser" at={w("bigger")} volume={0.5} />
-      <Sfx name="impact" at={w("bigger")} volume={0.8} />
-      <Sfx name="boom" at={w("puffs")} volume={0.6} />
       <Sfx name="buzz" at={w("lost")} volume={0.35} />
       <Sfx name="ding" at={w("kept")} volume={0.5} />
       <Sfx name="pop" at={w("bumpy")} />

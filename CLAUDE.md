@@ -48,7 +48,7 @@ Pipeline stores intermediate files in `$SHORTS_TMP` (defaults to `/tmp/claude-sh
 
 Code-animated shorts (no source video) live in `remotion/src/<name>/` as their own compositions (`KnuckleShort`, `BrainFreeze`, `Yawn`, `Wrinkle`, `Sneeze`, `Tickle`, `Goosebumps`, `Stomach`, `SlowMo`). Shared pieces (background, captions, bursts, retimer, `SceneCut`, `Sfx`, `SpeedLines`) are in `remotion/src/animated/parts.tsx`.
 
-**Sound effects:** `scripts/make_sfx.py` synthesizes a royalty-free pack into `remotion/public/sfx/` (impact, boom, riser, whoosh, swoosh, pop, ding, buzz, tick, heartbeat, sparkle, plus a 60s music `bed`). Place them with `<Sfx name="impact" at={frame} />`; a riser automatically starts early so it peaks on the frame. Put a whoosh on every scene cut and a riser + impact/boom on each reveal.
+**Sound effects:** `scripts/make_sfx.py` synthesizes a royalty-free pack into `remotion/public/sfx/` (impact, boom, riser, whoosh, swoosh, pop, ding, buzz, tick, heartbeat, sparkle, plus a 60s music `bed`). Place them with `<Sfx name="impact" at={frame} />`; a riser automatically starts early so it peaks on the frame. Put a whoosh on every scene cut. Save impact/boom (with a riser) for the 1–2 biggest moments of a short; use pop, ding, swoosh or buzz for the other reveals.
 
 **Scene cuts:** never fade opacity in on a cut (it flashes a dark frame). `SceneCut` only scales.
 
