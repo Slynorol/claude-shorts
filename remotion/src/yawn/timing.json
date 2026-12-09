@@ -4,74 +4,74 @@
    "key": "hook",
    "text": "You're about to yawn, and there's nothing you can do about it.",
    "start": 0.0,
-   "dur": 3.058
+   "dur": 2.962
   },
   {
    "key": "oxygen",
    "text": "For years, scientists thought yawning was your body grabbing extra oxygen.",
-   "start": 3.198,
-   "dur": 4.554
+   "start": 3.082,
+   "dur": 4.407
   },
   {
    "key": "test",
    "text": "But when people breathed pure oxygen, they yawned just as much.",
-   "start": 7.892,
-   "dur": 3.797
+   "start": 7.609,
+   "dur": 4.139
   },
   {
    "key": "theory",
    "text": "So the leading theory now is much weirder.",
-   "start": 11.828,
-   "dur": 2.522
+   "start": 11.868,
+   "dur": 2.363
   },
   {
    "key": "ac",
    "text": "A yawn is an air conditioner for your brain.",
-   "start": 14.491,
-   "dur": 2.649
+   "start": 14.351,
+   "dur": 2.281
   },
   {
    "key": "jaw",
    "text": "Your jaw stretches wide, pumping blood through your skull,",
-   "start": 17.279,
-   "dur": 3.24
+   "start": 16.752,
+   "dur": 3.423
   },
   {
    "key": "air",
    "text": "while a huge gulp of cool air chills the blood heading to your brain.",
-   "start": 20.66,
-   "dur": 4.059
+   "start": 20.295,
+   "dur": 4.313
   },
   {
    "key": "cold",
    "text": "In one study, people holding a cold pack to their forehead caught way fewer yawns.",
-   "start": 24.859,
-   "dur": 4.888
+   "start": 24.728,
+   "dur": 4.974
   },
   {
    "key": "spread",
    "text": "And yawns spread. Just seeing one can set you off.",
-   "start": 29.887,
-   "dur": 2.946
+   "start": 29.822,
+   "dur": 3.298
   },
   {
    "key": "dog",
    "text": "Even dogs can catch yawns from their owners.",
-   "start": 32.973,
-   "dur": 2.767
+   "start": 33.24,
+   "dur": 2.481
   },
   {
    "key": "womb",
    "text": "You were yawning before you were even born.",
-   "start": 35.881,
-   "dur": 2.316
+   "start": 35.841,
+   "dur": 2.304
   },
   {
    "key": "end",
    "text": "So... did you yawn yet?",
-   "start": 38.337,
-   "dur": 1.529
+   "start": 38.266,
+   "dur": 1.541
   }
  ],
- "total": 40.006
+ "total": 39.927
 }

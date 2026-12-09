@@ -260,3 +260,29 @@ export const Captions: React.FC<{ f: number; words?: W[] }> = ({ f, words: custo
 export const Progress: React.FC<{ f: number; total: number }> = ({ f, total }) => (
   <div style={{ position: "absolute", left: 0, bottom: 0, height: 14, width: `${(f / total) * 100}%`, background: "#FFE14D" }} />
 );
+
+/* ------------------------------------------------------------------ */
+/* Retiming                                                            */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Animation beats are authored against one voiceover's word timings. When the
+ * voice is regenerated, map an authored time onto the new recording by
+ * interpolating between matching word starts (both lists follow the same script).
+ */
+export const makeRetimer = (authored: W[], actual: W[]) => {
+  const n = Math.min(authored.length, actual.length);
+  const a = authored.slice(0, n).map((w) => w.start);
+  const b = actual.slice(0, n).map((w) => w.start);
+  return (s: number) => {
+    if (n < 2) return s;
+    if (s <= a[0]) return b[0] + (s - a[0]);
+    for (let i = 0; i < n - 1; i++) {
+      if (s <= a[i + 1]) {
+        const span = a[i + 1] - a[i] || 1e-6;
+        return b[i] + ((s - a[i]) / span) * (b[i + 1] - b[i]);
+      }
+    }
+    return b[n - 1] + (s - a[n - 1]);
+  };
+};

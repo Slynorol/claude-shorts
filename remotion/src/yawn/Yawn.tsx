@@ -3,12 +3,15 @@ import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, interpolate
 import { fontFaceCSS } from "../styles/fonts";
 import timing from "./timing.json";
 import wordsData from "./words.json";
-import { T, lerp, useSpr, shake, Background, Defs, Burst, BigText, Label, Captions, Progress } from "../animated/parts";
+import authoredWords from "./authoring_words.json";
+import { T, lerp, useSpr, Background, Defs, BigText, Label, Captions, Progress, makeRetimer } from "../animated/parts";
 import { Brain, BFDefs } from "../brainfreeze/BrainFreeze";
 
 const words = wordsData as { text: string; start: number; end: number }[];
 const at = (k: string) => T(timing.lines.find((l) => l.key === k)!.start);
-const W = (s: number) => T(s);
+// Beats were authored against the first (Kokoro) take; retime them onto the current voiceover.
+const retime = makeRetimer(authoredWords, words);
+const W = (s: number) => T(retime(s));
 export const YAWN_TOTAL_FRAMES = T(timing.total + 1.0);
 
 const S = {

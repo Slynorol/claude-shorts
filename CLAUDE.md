@@ -43,3 +43,23 @@ Pipeline stores intermediate files in `$SHORTS_TMP` (defaults to `/tmp/claude-sh
 - Python 3.10+ with faster-whisper, mediapipe, numpy, opencv-python
 - Node.js 18+ with remotion, @remotion/captions, zod
 - NVIDIA GPU recommended (NVENC encoding, CUDA transcription)
+
+## Animated Explainer Shorts
+
+Code-animated shorts (no source video) live in `remotion/src/<name>/` as their own compositions (`KnuckleShort`, `BrainFreeze`, `Yawn`). Shared pieces (background, captions, bursts, retimer) are in `remotion/src/animated/parts.tsx`.
+
+**Voiceover: always use Chatterbox TTS** (`scripts/voiceover.py`) for new shorts. It is more expressive than Kokoro/Piper. Do not clone real people's voices; the default reference voice is `assets/voices/narrator_ref.wav` (synthetic).
+
+```bash
+pip install chatterbox-tts faster-whisper "av<14"
+python3 scripts/voiceover.py --lines remotion/src/<name>/script.json \
+  --audio-out remotion/public/<name>/voice.mp3 --data-dir remotion/src/<name>
+```
+
+The script validates each line with Whisper, retries mismatches, masters the audio and writes `timing.json` + `words.json`. When re-voicing an existing short, keep the old `words.json` as `authoring_words.json` and wrap beat times with `makeRetimer` so animations follow the new take.
+
+Render (cloud container needs the browser path):
+
+```bash
+cd remotion && npx remotion render src/index.ts <Composition> out/<name>.mp4 --browser-executable=/opt/pw-browsers/chromium
+```
