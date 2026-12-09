@@ -1,0 +1,83 @@
+{
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Brain freeze isn't your brain freezing. It's your brain panicking.",
+   "start": 0.0,
+   "dur": 3.254
+  },
+  {
+   "key": "cold",
+   "text": "When something ice cold hits the roof of your mouth,",
+   "start": 3.394,
+   "dur": 2.316
+  },
+  {
+   "key": "shrink",
+   "text": "the blood vessels up there suddenly shrink, to save heat.",
+   "start": 5.85,
+   "dur": 2.696
+  },
+  {
+   "key": "rush",
+   "text": "Then they burst wide open again, flooding with warm blood.",
+   "start": 8.685,
+   "dur": 2.915
+  },
+  {
+   "key": "alarm",
+   "text": "Your body reads that sudden swelling as danger.",
+   "start": 11.74,
+   "dur": 2.371
+  },
+  {
+   "key": "nerve",
+   "text": "But the nerve that senses it also covers your forehead,",
+   "start": 14.251,
+   "dur": 2.642
+  },
+  {
+   "key": "blame",
+   "text": "so your brain blames the wrong spot.",
+   "start": 17.034,
+   "dur": 1.758
+  },
+  {
+   "key": "study",
+   "text": "In 2012, scientists gave volunteers brain freeze on purpose,",
+   "start": 18.932,
+   "dur": 4.156
+  },
+  {
+   "key": "artery",
+   "text": "and watched an artery in the brain swell right as the pain hit.",
+   "start": 23.227,
+   "dur": 3.059
+  },
+  {
+   "key": "shrinkback",
+   "text": "The moment it shrank back, the pain was gone.",
+   "start": 26.426,
+   "dur": 2.202
+  },
+  {
+   "key": "fix",
+   "text": "Want to stop it fast? Press your tongue to the roof of your mouth.",
+   "start": 28.768,
+   "dur": 3.006
+  },
+  {
+   "key": "warm",
+   "text": "Your warm tongue heats it back up, and the freeze melts away.",
+   "start": 31.914,
+   "dur": 2.961
+  },
+  {
+   "key": "end",
+   "text": "Or, you know... just eat slower.",
+   "start": 35.015,
+   "dur": 1.706
+  }
+ ],
+ "total": 36.861
+}

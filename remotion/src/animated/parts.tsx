@@ -199,7 +199,7 @@ export const Label: React.FC<{ text: string; x: number; y: number; s: number; co
 type W = { text: string; start: number; end: number };
 const words = wordsData as W[];
 
-const pages: W[][] = (() => {
+const paginate = (words: W[]): W[][] => {
   const out: W[][] = [];
   let cur: W[] = [];
   words.forEach((w, i) => {
@@ -213,9 +213,16 @@ const pages: W[][] = (() => {
     }
   });
   return out;
-})();
+};
+const defaultPages = paginate(words);
+const pageCache = new WeakMap<W[], W[][]>();
 
-export const Captions: React.FC<{ f: number }> = ({ f }) => {
+export const Captions: React.FC<{ f: number; words?: W[] }> = ({ f, words: custom }) => {
+  let pages = defaultPages;
+  if (custom) {
+    if (!pageCache.has(custom)) pageCache.set(custom, paginate(custom));
+    pages = pageCache.get(custom)!;
+  }
   const spr = useSpr();
   const t = f / FPS;
   const idx = pages.findIndex((p, i) => t >= p[0].start && (i === pages.length - 1 || t < pages[i + 1][0].start));
@@ -231,7 +238,7 @@ export const Captions: React.FC<{ f: number }> = ({ f }) => {
     >
       {page.map((w, i) => {
         const active = t >= w.start && (i === page.length - 1 ? true : t < page[i + 1].start);
-        const pop = active ? 1 + 0.12 * spr(f, T(w.start), 8, 300) : 1;
+        const pop = active ? 1 + 0.06 * spr(f, T(w.start), 8, 300) : 1;
         return (
           <span
             key={i}

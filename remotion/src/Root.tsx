@@ -2,6 +2,7 @@ import { Composition } from "remotion";
 import { ShortVideo } from "./ShortVideo";
 import { ShortVideoPropsSchema } from "./types";
 import { KnuckleShort, TOTAL_FRAMES } from "./animated/KnuckleShort";
+import { BrainFreeze, BF_TOTAL_FRAMES } from "./brainfreeze/BrainFreeze";
 
 export const Root: React.FC = () => {
   return (
@@ -43,6 +44,14 @@ export const Root: React.FC = () => {
         height={1920}
         fps={30}
         durationInFrames={TOTAL_FRAMES}
+      />
+      <Composition
+        id="BrainFreeze"
+        component={BrainFreeze}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={BF_TOTAL_FRAMES}
       />
     </>
   );
