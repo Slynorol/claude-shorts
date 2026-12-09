@@ -38,17 +38,23 @@ const Cut: React.FC<{ f: number; start: number; children: React.ReactNode }> = (
 /* Characters                                                          */
 /* ------------------------------------------------------------------ */
 
-const Face: React.FC<{
+export const Face: React.FC<{
   x: number; y: number; s?: number; open?: number; closed?: number; hair?: string; mask?: number; pack?: number;
-}> = ({ x, y, s = 1, open = 0, closed, hair = "#3b2416", mask = 0, pack = 0 }) => {
-  const shut = closed ?? Math.min(1, open * 1.2);
+  /** cheeks inflated with held air */ puff?: number; /** fingers pinching nose */ pinch?: number;
+  /** happy laugh */ laugh?: number; /** wide eyes + small O mouth */ shock?: number; /** feeding tube */ tube?: number;
+  /** cartoon popping eyes */ popEyes?: number;
+}> = ({ x, y, s = 1, open = 0, closed, hair = "#3b2416", mask = 0, pack = 0, puff = 0, pinch = 0, laugh = 0, shock = 0, tube = 0, popEyes = 0 }) => {
+  const shut = laugh > 0.5 ? 1 : closed ?? Math.min(1, open * 1.2);
   const stretch = open * 40;
+  const eyeScale = 1 + 0.25 * shock + 0.9 * popEyes;
   const ol = "#5a2e18";
   return (
     <g transform={`translate(${x} ${y}) scale(${s}) rotate(${-4 * open})`} filter="url(#soft)">
       <circle cx={-232} cy={10} r={48} fill="url(#skin)" stroke={ol} strokeWidth={8} />
       <circle cx={232} cy={10} r={48} fill="url(#skin)" stroke={ol} strokeWidth={8} />
-      <ellipse cx={0} cy={stretch / 2} rx={230} ry={265 + stretch / 2} fill="url(#skin)" stroke={ol} strokeWidth={9} />
+      <ellipse cx={0} cy={stretch / 2} rx={230 + 30 * puff} ry={265 + stretch / 2} fill="url(#skin)" stroke={ol} strokeWidth={9} />
+      {puff > 0 && [-1, 1].map((d) => <circle key={d} cx={d * 150} cy={90} r={50 + 25 * puff} fill="#ff4d6d" opacity={0.35 * puff} />)}
+      {laugh > 0 && [-1, 1].map((d) => <circle key={d} cx={d * 150} cy={70} r={42} fill="#ff6f8e" opacity={0.4 * laugh} />)}
       <path d="M -225 -40 C -230 -230 -90 -290 0 -285 C 110 -290 235 -220 225 -40 C 190 -150 90 -190 -10 -180 C -110 -175 -190 -140 -225 -40 Z" fill={hair} />
       {/* brows */}
       {[-1, 1].map((d) => (
@@ -56,8 +62,10 @@ const Face: React.FC<{
       ))}
       {/* eyes */}
       {[-1, 1].map((d) => (
-        <g key={d} transform={`translate(${d * 85} -40)`}>
-          {shut < 0.85 ? (
+        <g key={d} transform={`translate(${d * 85} ${-40 - popEyes * 30}) scale(${eyeScale})`}>
+          {laugh > 0.5 ? (
+            <path d="M -36 10 q 36 -36 72 0" stroke={ol} strokeWidth={10} fill="none" strokeLinecap="round" />
+          ) : shut < 0.85 ? (
             <>
               <ellipse rx={40} ry={40 * (1 - shut) + 3} fill="#fff" stroke={ol} strokeWidth={6} />
               <circle r={Math.max(2, 18 * (1 - shut))} fill="#222" />
@@ -68,14 +76,36 @@ const Face: React.FC<{
           {shut > 0.85 && open > 0.6 && <ellipse cx={d * 34} cy={22} rx={6} ry={10} fill="#7fd3ff" />}
         </g>
       ))}
+      {/* nose (only when something interacts with it) */}
+      {(pinch > 0 || tube > 0) && <ellipse cx={0} cy={40} rx={34} ry={42} fill="url(#skin)" stroke={ol} strokeWidth={7} />}
       {/* mouth */}
-      {open < 0.05 ? (
+      {laugh > 0.05 ? (
+        <path d={`M -95 95 Q 0 ${95 + 150 * laugh} 95 95 Z`} fill="#3a0b14" stroke={ol} strokeWidth={8} strokeLinejoin="round" />
+      ) : shock > 0.05 ? (
+        <ellipse cx={0} cy={130} rx={30} ry={20 + 25 * shock} fill="#3a0b14" stroke={ol} strokeWidth={8} />
+      ) : puff > 0.05 ? (
+        <path d="M -40 125 q 40 -10 80 0" stroke={ol} strokeWidth={11} fill="none" strokeLinecap="round" />
+      ) : open < 0.05 ? (
         <path d="M -45 120 q 45 22 90 0" stroke={ol} strokeWidth={9} fill="none" strokeLinecap="round" />
       ) : (
         <g transform={`translate(0 ${115 + open * 45})`}>
           <ellipse rx={45 + 30 * open} ry={10 + 100 * open} fill="#3a0b14" stroke={ol} strokeWidth={8} />
           {open > 0.3 && <ellipse cx={0} cy={60 * open} rx={40 * open} ry={30 * open} fill="#ff6f8e" />}
           <rect x={-(35 + 20 * open)} y={-(10 + 100 * open) + 2} width={(35 + 20 * open) * 2} height={14} rx={6} fill="#fff" />
+        </g>
+      )}
+      {pinch > 0 && (
+        <g opacity={pinch}>
+          {[-1, 1].map((d) => (
+            <ellipse key={d} cx={d * (60 - 18 * pinch)} cy={48} rx={30} ry={56} fill="url(#skin)" stroke={ol} strokeWidth={7} transform={`rotate(${d * -15} ${d * 50} 48)`} />
+          ))}
+          <path d="M -60 100 C -80 200 -40 280 40 330" stroke="url(#skin)" strokeWidth={60} fill="none" strokeLinecap="round" />
+        </g>
+      )}
+      {tube > 0 && (
+        <g opacity={tube}>
+          <path d="M 22 52 C 60 80 120 60 160 120 C 210 200 260 230 330 260" stroke="#e8f4ff" strokeWidth={14} fill="none" strokeLinecap="round" />
+          <rect x={10} y={70} width={60} height={24} rx={6} fill="#f4e7c5" transform="rotate(20 40 82)" />
         </g>
       )}
       {mask > 0 && (

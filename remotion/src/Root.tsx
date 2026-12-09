@@ -4,6 +4,9 @@ import { ShortVideoPropsSchema } from "./types";
 import { KnuckleShort, TOTAL_FRAMES } from "./animated/KnuckleShort";
 import { BrainFreeze, BF_TOTAL_FRAMES } from "./brainfreeze/BrainFreeze";
 import { Yawn, YAWN_TOTAL_FRAMES } from "./yawn/Yawn";
+import { Wrinkle, WRINKLE_TOTAL_FRAMES } from "./wrinkle/Wrinkle";
+import { Sneeze, SNEEZE_TOTAL_FRAMES } from "./sneeze/Sneeze";
+import { Tickle, TICKLE_TOTAL_FRAMES } from "./tickle/Tickle";
 
 export const Root: React.FC = () => {
   return (
@@ -61,6 +64,30 @@ export const Root: React.FC = () => {
         height={1920}
         fps={30}
         durationInFrames={YAWN_TOTAL_FRAMES}
+      />
+      <Composition
+        id="Wrinkle"
+        component={Wrinkle}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={WRINKLE_TOTAL_FRAMES}
+      />
+      <Composition
+        id="Sneeze"
+        component={Sneeze}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={SNEEZE_TOTAL_FRAMES}
+      />
+      <Composition
+        id="Tickle"
+        component={Tickle}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={TICKLE_TOTAL_FRAMES}
       />
     </>
   );

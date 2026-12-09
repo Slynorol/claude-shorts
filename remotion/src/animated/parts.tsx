@@ -286,3 +286,38 @@ export const makeRetimer = (authored: W[], actual: W[]) => {
     return b[n - 1] + (s - a[n - 1]);
   };
 };
+
+/* ------------------------------------------------------------------ */
+/* Word-anchored beats                                                 */
+/* ------------------------------------------------------------------ */
+
+const normWord = (s: string) => s.toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9']/g, "");
+
+/**
+ * Returns a lookup giving the frame a word starts at in the voiceover, so
+ * animation beats stay in sync whatever the take's pacing.
+ *   const at = makeClock(words); at("pop") ; at("pop", 2) ; at("pop", 1, 0.2)
+ * Throws on a missing word so a broken beat fails the render instead of drifting.
+ */
+export const makeClock = (words: W[]) => {
+  const toks = words.map((w) => normWord(w.text));
+  return (word: string, n = 1, offset = 0) => {
+    const target = normWord(word);
+    let c = 0;
+    for (let i = 0; i < toks.length; i++) {
+      if (toks[i] === target && ++c === n) return T(words[i].start + offset);
+    }
+    throw new Error(`Word "${word}" (#${n}) not found in voiceover`);
+  };
+};
+
+/** Quick punch-in on every scene change. */
+export const SceneCut: React.FC<{ f: number; start: number; children: React.ReactNode }> = ({ f, start, children }) => {
+  const spr = useSpr();
+  const p = spr(f, start, 14, 200);
+  return (
+    <div style={{ position: "absolute", inset: 0, transform: `scale(${1.18 - 0.18 * p})`, opacity: Math.min(1, (f - start + 1) / 3) }}>
+      {children}
+    </div>
+  );
+};
