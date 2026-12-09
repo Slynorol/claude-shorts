@@ -1,0 +1,77 @@
+{
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Holding in a sneeze can rip a hole in your throat.",
+   "start": 0.0,
+   "dur": 3.024
+  },
+  {
+   "key": "build",
+   "text": "A sneeze builds up a huge blast of pressure in your chest,",
+   "start": 3.144,
+   "dur": 3.323
+  },
+  {
+   "key": "exit",
+   "text": "and it's supposed to escape through your nose and mouth.",
+   "start": 6.587,
+   "dur": 2.882
+  },
+  {
+   "key": "block",
+   "text": "But if you pinch your nose and clamp your mouth shut,",
+   "start": 9.589,
+   "dur": 2.83
+  },
+  {
+   "key": "nowhere",
+   "text": "that pressure has nowhere to go.",
+   "start": 12.539,
+   "dur": 2.013
+  },
+  {
+   "key": "case",
+   "text": "In 2018, a man in England did exactly that,",
+   "start": 14.672,
+   "dur": 3.834
+  },
+  {
+   "key": "pop",
+   "text": "and felt a pop in his neck.",
+   "start": 18.626,
+   "dur": 1.715
+  },
+  {
+   "key": "tear",
+   "text": "The blast had torn the back of his throat.",
+   "start": 20.461,
+   "dur": 2.171
+  },
+  {
+   "key": "hospital",
+   "text": "He couldn't swallow, and spent a week in hospital being fed through a tube.",
+   "start": 22.752,
+   "dur": 4.035
+  },
+  {
+   "key": "case2",
+   "text": "And in 2023, another man tore a hole in his windpipe the same way.",
+   "start": 26.907,
+   "dur": 5.273
+  },
+  {
+   "key": "myth",
+   "text": "But your eyes won't pop out. That part's a myth.",
+   "start": 32.3,
+   "dur": 2.778
+  },
+  {
+   "key": "end",
+   "text": "So next time, just let it out.",
+   "start": 35.198,
+   "dur": 2.006
+  }
+ ],
+ "total": 37.324
+}

@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """
-Generate an energetic narrator voiceover for animated shorts with Chatterbox TTS.
+Generate a narrator voiceover for animated shorts.
+
+Engines:
+  kokoro (default)  Kokoro TTS, voice bm_george. Fast on CPU, stable delivery.
+  chatterbox        Chatterbox TTS cloned from a reference clip. More expressive
+                    but slow on CPU and occasionally drops or invents words.
 
 Every line is generated separately, transcribed back with faster-whisper and
-regenerated if the words do not match the script (Chatterbox occasionally
-drops or invents words). The lines are then joined, mastered for a punchy,
+(for chatterbox) regenerated if the words do not match the script. The lines are then joined, mastered for a punchy,
 close-mic sound, and word-level timestamps are written for karaoke captions.
 
 Usage:
@@ -19,8 +23,13 @@ Outputs:
   <data-dir>/words.json    [{text, start, end}] word timings for captions
 
 Options:
-  --ref PATH          reference voice clip (default: assets/voices/narrator_ref.wav)
-  --exaggeration F    emotion intensity, 0.25-2.0 (default 1.0; higher = more dramatic)
+  --engine NAME       kokoro (default) or chatterbox
+  --voice NAME        kokoro voice (default bm_george)
+  --speed F           kokoro speaking speed (default 1.15)
+  --kokoro-dir DIR    where the Kokoro model files live; downloaded if missing
+                      (default: $KOKORO_DIR or ~/.cache/kokoro)
+  --ref PATH          chatterbox reference voice clip (default: assets/voices/narrator_ref.wav)
+  --exaggeration F    chatterbox emotion intensity, 0.25-2.0 (default 1.0; higher = more dramatic)
   --cfg F             pacing/guidance, lower = faster delivery (default 0.3)
   --gap F             silence between lines in seconds (default 0.12)
   --retries N         regeneration attempts per line on mismatch (default 3)
@@ -69,11 +78,55 @@ def trim(wav: np.ndarray, sr: int) -> np.ndarray:
     return wav[max(0, idx[0] - int(0.02 * sr)): idx[-1] + int(0.06 * sr)]
 
 
+KOKORO_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+KOKORO_FILES = ("kokoro-v1.0.onnx", "voices-v1.0.bin")
+
+
+def kokoro_engine(args):
+    import urllib.request
+    from kokoro_onnx import Kokoro
+
+    d = os.path.expanduser(args.kokoro_dir)
+    os.makedirs(d, exist_ok=True)
+    for name in KOKORO_FILES:
+        path = os.path.join(d, name)
+        if not os.path.exists(path):
+            print(f"Downloading {name} ...", file=sys.stderr)
+            urllib.request.urlretrieve(KOKORO_URL + name, path)
+    k = Kokoro(os.path.join(d, KOKORO_FILES[0]), os.path.join(d, KOKORO_FILES[1]))
+    lang = "en-gb" if args.voice.startswith("b") else "en-us"
+
+    def gen(text: str, seed: int):
+        wav, sr = k.create(text, voice=args.voice, speed=args.speed, lang=lang)
+        return np.asarray(wav, dtype=np.float32), sr
+
+    return gen, 1  # deterministic: retrying gives the same audio
+
+
+def chatterbox_engine(args):
+    import torch
+    from chatterbox.tts import ChatterboxTTS
+
+    device = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
+    tts = ChatterboxTTS.from_pretrained(device=device)
+
+    def gen(text: str, seed: int):
+        torch.manual_seed(seed)
+        wav = tts.generate(text, audio_prompt_path=args.ref, exaggeration=args.exaggeration, cfg_weight=args.cfg)
+        return wav.squeeze(0).cpu().numpy(), tts.sr
+
+    return gen, args.retries
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--lines", required=True)
     ap.add_argument("--audio-out", required=True)
     ap.add_argument("--data-dir", required=True)
+    ap.add_argument("--engine", choices=["kokoro", "chatterbox"], default="kokoro")
+    ap.add_argument("--voice", default="bm_george")
+    ap.add_argument("--speed", type=float, default=1.15)
+    ap.add_argument("--kokoro-dir", default=os.environ.get("KOKORO_DIR", "~/.cache/kokoro"))
     ap.add_argument("--ref", default=os.path.join(ROOT, "assets/voices/narrator_ref.wav"))
     ap.add_argument("--exaggeration", type=float, default=1.0)
     ap.add_argument("--cfg", type=float, default=0.3)
@@ -82,17 +135,13 @@ def main() -> None:
     ap.add_argument("--device", default=None)
     args = ap.parse_args()
 
-    import torch
     import soundfile as sf
-    from chatterbox.tts import ChatterboxTTS
     from faster_whisper import WhisperModel
 
-    device = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
     lines = json.load(open(args.lines))
-    tts = ChatterboxTTS.from_pretrained(device=device)
-    asr = WhisperModel("small.en", device="cuda" if device == "cuda" else "cpu",
-                       compute_type="float16" if device == "cuda" else "int8")
-    sr = tts.sr
+    gen, retries = (kokoro_engine if args.engine == "kokoro" else chatterbox_engine)(args)
+    asr = WhisperModel("small.en", device="cpu", compute_type="int8")
+    sr = 24000
 
     def transcribe(path: str, words: bool = False):
         segs, _ = asr.transcribe(path, word_timestamps=words, beam_size=5)
@@ -102,11 +151,9 @@ def main() -> None:
     chunks, meta, t = [], [], 0.0
     for i, (key, text) in enumerate(lines):
         best = (-1.0, None)
-        for attempt in range(1, args.retries + 1):
-            torch.manual_seed(1000 * i + attempt)
-            wav = tts.generate(text, audio_prompt_path=args.ref,
-                               exaggeration=args.exaggeration, cfg_weight=args.cfg)
-            wav = trim(wav.squeeze(0).cpu().numpy(), sr)
+        for attempt in range(1, retries + 1):
+            wav, sr = gen(text, 1000 * i + attempt)
+            wav = trim(wav, sr)
             path = os.path.join(tmp, f"{i:02d}.wav")
             sf.write(path, wav, sr)
             heard = " ".join(s.text for s in transcribe(path))

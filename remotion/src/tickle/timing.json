@@ -1,0 +1,65 @@
+{
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Try to tickle yourself. It doesn't work, and there's a reason.",
+   "start": 0.0,
+   "dur": 3.535
+  },
+  {
+   "key": "predict",
+   "text": "Every time you move, your brain predicts exactly what it's going to feel like.",
+   "start": 3.655,
+   "dur": 4.255
+  },
+  {
+   "key": "cerebellum",
+   "text": "A part at the back called the cerebellum makes this forecast,",
+   "start": 8.029,
+   "dur": 3.208
+  },
+  {
+   "key": "cancel",
+   "text": "and turns the volume down on anything it saw coming.",
+   "start": 11.357,
+   "dur": 3.13
+  },
+  {
+   "key": "surprise",
+   "text": "Tickling needs surprise, and you can't surprise yourself.",
+   "start": 14.607,
+   "dur": 3.243
+  },
+  {
+   "key": "robot",
+   "text": "So scientists built a tickle robot that people controlled themselves.",
+   "start": 17.97,
+   "dur": 4.087
+  },
+  {
+   "key": "delay",
+   "text": "When they added a tiny delay, just a fifth of a second,",
+   "start": 22.177,
+   "dur": 3.284
+  },
+  {
+   "key": "works",
+   "text": "the prediction was off, and suddenly it tickled.",
+   "start": 25.581,
+   "dur": 2.777
+  },
+  {
+   "key": "shove",
+   "text": "It's also why a shove from someone else feels harder than your own.",
+   "start": 28.477,
+   "dur": 3.832
+  },
+  {
+   "key": "end",
+   "text": "So if you want to be tickled, you're going to need a friend.",
+   "start": 32.43,
+   "dur": 3.043
+  }
+ ],
+ "total": 35.593
+}

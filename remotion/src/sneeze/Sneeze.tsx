@@ -114,7 +114,7 @@ const Build: React.FC<{ f: number }> = ({ f }) => {
         <path d="M 260 1450 C 240 1050 300 650 540 620 C 780 650 840 1050 820 1450 Z" fill="url(#skin)" stroke="#5a2e18" strokeWidth={10} filter="url(#soft)" />
         <rect x={515} y={600} width={50} height={300} rx={20} fill="#ff9db3" stroke="#8a2e4c" strokeWidth={6} />
         {[-1, 1].map((d) => (
-          <ellipse key={d} cx={540 + d * 140} cy={1050} rx={110 * breathe} ry={220 * breathe} fill={`hsl(${interpolate(fill, [0, 1], [340, 0])}, 80%, 65%)`} stroke="#8a2e4c" strokeWidth={8} />
+          <ellipse key={d} cx={540 + d * 140} cy={1050} rx={110 * breathe} ry={220 * breathe} fill={`hsl(355, ${55 + 35 * fill}%, ${78 - 26 * fill}%)`} stroke="#8a2e4c" strokeWidth={8} />
         ))}
         <Gauge x={860} y={450} v={fill} s={0.85} />
       </svg>

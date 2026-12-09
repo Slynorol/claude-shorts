@@ -208,7 +208,7 @@ const Robot: React.FC<{ f: number }> = ({ f }) => {
         </g>
         {works && <Laughs f={f} start={line("works")} x={230} y={420} />}
         {delayOn && !works && (
-          <g transform="translate(540 380)">
+          <g transform="translate(760 360)">
             <circle r={130} fill="#fff" stroke="#000" strokeWidth={10} />
             <rect x={-20} y={-165} width={40} height={36} rx={8} fill="#000" />
             <path d={`M 0 0 L 0 -110 A 110 110 0 0 1 ${110 * Math.sin((sweep * Math.PI) / 180)} ${-110 * Math.cos((sweep * Math.PI) / 180)} Z`} fill="#ff4d4d" opacity={0.6} />
@@ -218,7 +218,7 @@ const Robot: React.FC<{ f: number }> = ({ f }) => {
       </svg>
       {!delayOn && <BigText text="TICKLE ROBOT" x={540} y={290} size={130} color="#FFE14D" s={spr(f, w("robot"), 7, 300)} rot={-5} />}
       {!delayOn && f >= w("controlled") && <Label text="YOU CONTROL IT" x={540} y={450} s={spr(f, w("controlled"))} color="#ffffff" />}
-      {delayOn && !works && f >= w("fifth") && <BigText text="0.2 SEC DELAY" x={540} y={640} size={100} color="#ff4d4d" s={spr(f, w("fifth"), 7, 300)} rot={-4} />}
+      {delayOn && !works && f >= w("fifth") && <BigText text="0.2 SEC DELAY" x={700} y={570} size={80} color="#ff4d4d" s={spr(f, w("fifth"), 7, 300)} rot={-4} />}
       {works && <BigText text="IT TICKLES!" x={540} y={250} size={140} color="#3bd16f" s={spr(f, w("suddenly"), 7, 300)} rot={-6} />}
       {works && f >= w("off") && f < w("suddenly") && <Label text="PREDICTION: WRONG" x={540} y={250} s={spr(f, w("off"))} color="#ff9a9a" />}
     </AbsoluteFill>
@@ -227,7 +227,7 @@ const Robot: React.FC<{ f: number }> = ({ f }) => {
 
 const Shove: React.FC<{ f: number }> = ({ f }) => {
   const spr = useSpr();
-  const own = spr(f, w("own") - 4, 12, 120);
+  const own = spr(f, line("shove") + 10, 12, 120);
   const them = spr(f, w("harder"), 10, 140);
   return (
     <AbsoluteFill>
@@ -238,7 +238,7 @@ const Shove: React.FC<{ f: number }> = ({ f }) => {
         <path d="M 210 640 l 120 0 m -40 -40 l 40 40 l -40 40" stroke="#fff" strokeWidth={16} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <BigText text="SAME PUSH" x={540} y={290} size={130} color="#ffffff" s={spr(f, w("shove"), 7, 300)} rot={-4} />
-      <Label text="YOURS" x={310} y={1310} s={spr(f, w("own") - 4)} color="#9fb3c8" />
+      <Label text="YOURS" x={310} y={1310} s={own} color="#9fb3c8" />
       <Label text="THEIRS" x={770} y={1310} s={spr(f, w("harder"))} color="#ff9a9a" />
       {f >= w("harder") && <BigText text="FEELS HARDER" x={540} y={450} size={100} color="#ff4d4d" s={spr(f, w("harder"), 7, 300)} rot={-4} />}
     </AbsoluteFill>
