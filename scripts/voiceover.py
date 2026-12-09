@@ -20,7 +20,7 @@ Outputs:
 
 Options:
   --ref PATH          reference voice clip (default: assets/voices/narrator_ref.wav)
-  --exaggeration F    emotion intensity, 0.25-2.0 (default 0.7; higher = more dramatic)
+  --exaggeration F    emotion intensity, 0.25-2.0 (default 1.0; higher = more dramatic)
   --cfg F             pacing/guidance, lower = faster delivery (default 0.3)
   --gap F             silence between lines in seconds (default 0.12)
   --retries N         regeneration attempts per line on mismatch (default 3)
@@ -75,7 +75,7 @@ def main() -> None:
     ap.add_argument("--audio-out", required=True)
     ap.add_argument("--data-dir", required=True)
     ap.add_argument("--ref", default=os.path.join(ROOT, "assets/voices/narrator_ref.wav"))
-    ap.add_argument("--exaggeration", type=float, default=0.7)
+    ap.add_argument("--exaggeration", type=float, default=1.0)
     ap.add_argument("--cfg", type=float, default=0.3)
     ap.add_argument("--gap", type=float, default=0.12)
     ap.add_argument("--retries", type=int, default=3)

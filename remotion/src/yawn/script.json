@@ -1,14 +1,50 @@
 [
- ["hook","You're about to yawn, and there's nothing you can do about it."],
- ["oxygen","For years, scientists thought yawning was your body grabbing extra oxygen."],
- ["test","But when people breathed pure oxygen, they yawned just as much."],
- ["theory","So the leading theory now is much weirder."],
- ["ac","A yawn is an air conditioner for your brain."],
- ["jaw","Your jaw stretches wide, pumping blood through your skull,"],
- ["air","while a huge gulp of cool air chills the blood heading to your brain."],
- ["cold","In one study, people holding a cold pack to their forehead caught way fewer yawns."],
- ["spread","And yawns spread. Just seeing one can set you off."],
- ["dog","Even dogs can catch yawns from their owners."],
- ["womb","You were yawning before you were even born."],
- ["end","So... did you yawn yet?"]
+ [
+  "hook",
+  "You're about to yawn, and there's nothing you can do about it."
+ ],
+ [
+  "oxygen",
+  "For years, scientists thought yawning was your body grabbing extra oxygen."
+ ],
+ [
+  "test",
+  "But when people breathe pure oxygen, they yawn just as much."
+ ],
+ [
+  "theory",
+  "So the leading theory now is much weirder."
+ ],
+ [
+  "ac",
+  "A yawn is an air conditioner for your brain."
+ ],
+ [
+  "jaw",
+  "Your jaw stretches wide, pumping blood through your skull,"
+ ],
+ [
+  "air",
+  "while a huge gulp of cool air chills the blood heading to your brain."
+ ],
+ [
+  "cold",
+  "In one study, people holding a cold pack to their forehead caught way fewer yawns."
+ ],
+ [
+  "spread",
+  "And yawns spread. Just seeing one can set you off."
+ ],
+ [
+  "dog",
+  "Even dogs can catch yawns from their owners."
+ ],
+ [
+  "womb",
+  "You were yawning before you were even born."
+ ],
+ [
+  "end",
+  "So... did you yawn yet?"
+ ]
 ]

@@ -4,74 +4,74 @@
    "key": "hook",
    "text": "You're about to yawn, and there's nothing you can do about it.",
    "start": 0.0,
-   "dur": 2.962
+   "dur": 3.324
   },
   {
    "key": "oxygen",
    "text": "For years, scientists thought yawning was your body grabbing extra oxygen.",
-   "start": 3.082,
-   "dur": 4.407
+   "start": 3.444,
+   "dur": 4.635
   },
   {
    "key": "test",
-   "text": "But when people breathed pure oxygen, they yawned just as much.",
-   "start": 7.609,
-   "dur": 4.139
+   "text": "But when people breathe pure oxygen, they yawn just as much.",
+   "start": 8.199,
+   "dur": 3.686
   },
   {
    "key": "theory",
    "text": "So the leading theory now is much weirder.",
-   "start": 11.868,
-   "dur": 2.363
+   "start": 12.005,
+   "dur": 2.476
   },
   {
    "key": "ac",
    "text": "A yawn is an air conditioner for your brain.",
-   "start": 14.351,
-   "dur": 2.281
+   "start": 14.602,
+   "dur": 2.666
   },
   {
    "key": "jaw",
    "text": "Your jaw stretches wide, pumping blood through your skull,",
-   "start": 16.752,
-   "dur": 3.423
+   "start": 17.388,
+   "dur": 3.898
   },
   {
    "key": "air",
    "text": "while a huge gulp of cool air chills the blood heading to your brain.",
-   "start": 20.295,
-   "dur": 4.313
+   "start": 21.407,
+   "dur": 4.279
   },
   {
    "key": "cold",
    "text": "In one study, people holding a cold pack to their forehead caught way fewer yawns.",
-   "start": 24.728,
-   "dur": 4.974
+   "start": 25.806,
+   "dur": 5.032
   },
   {
    "key": "spread",
    "text": "And yawns spread. Just seeing one can set you off.",
-   "start": 29.822,
-   "dur": 3.298
+   "start": 30.958,
+   "dur": 3.188
   },
   {
    "key": "dog",
    "text": "Even dogs can catch yawns from their owners.",
-   "start": 33.24,
-   "dur": 2.481
+   "start": 34.266,
+   "dur": 2.476
   },
   {
    "key": "womb",
    "text": "You were yawning before you were even born.",
-   "start": 35.841,
-   "dur": 2.304
+   "start": 36.862,
+   "dur": 2.052
   },
   {
    "key": "end",
    "text": "So... did you yawn yet?",
-   "start": 38.266,
-   "dur": 1.541
+   "start": 39.034,
+   "dur": 1.713
   }
  ],
- "total": 39.927
+ "total": 40.867
 }
