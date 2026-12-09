@@ -1,6 +1,7 @@
 import { Composition } from "remotion";
 import { ShortVideo } from "./ShortVideo";
 import { ShortVideoPropsSchema } from "./types";
+import { KnuckleShort, TOTAL_FRAMES } from "./animated/KnuckleShort";
 
 export const Root: React.FC = () => {
   return (
@@ -34,6 +35,14 @@ export const Root: React.FC = () => {
             height: 1920,
           };
         }}
+      />
+      <Composition
+        id="KnuckleShort"
+        component={KnuckleShort}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={TOTAL_FRAMES}
       />
     </>
   );

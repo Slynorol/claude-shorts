@@ -40,3 +40,6 @@ Thumbs.db
 # Temporary / intermediate files
 *.wav
 *.tmp
+
+# Rendered output
+remotion/out/

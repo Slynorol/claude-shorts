@@ -1,0 +1,83 @@
+{
+ "lines": [
+  {
+   "key": "hook",
+   "text": "That pop when you crack your knuckles? It's not your bones.",
+   "start": 0.0,
+   "dur": 2.5
+  },
+  {
+   "key": "capsule",
+   "text": "Every finger joint is wrapped in a tiny capsule,",
+   "start": 2.62,
+   "dur": 2.368
+  },
+  {
+   "key": "fluid",
+   "text": "filled with a slippery liquid called synovial fluid.",
+   "start": 5.108,
+   "dur": 2.694
+  },
+  {
+   "key": "gas",
+   "text": "And hiding inside that fluid is dissolved gas.",
+   "start": 7.922,
+   "dur": 2.635
+  },
+  {
+   "key": "stretch",
+   "text": "When you bend your finger, the capsule stretches,",
+   "start": 10.677,
+   "dur": 2.287
+  },
+  {
+   "key": "pressure",
+   "text": "the pressure inside drops,",
+   "start": 13.084,
+   "dur": 1.567
+  },
+  {
+   "key": "pop",
+   "text": "and a gas bubble suddenly forms. That's the pop.",
+   "start": 14.772,
+   "dur": 2.476
+  },
+  {
+   "key": "mri",
+   "text": "In 2015, scientists filmed it happening inside an MRI machine.",
+   "start": 17.368,
+   "dur": 4.342
+  },
+  {
+   "key": "wait",
+   "text": "It's also why you can't crack the same knuckle twice in a row.",
+   "start": 21.83,
+   "dur": 2.879
+  },
+  {
+   "key": "timer",
+   "text": "The gas needs around twenty minutes to dissolve back in.",
+   "start": 24.829,
+   "dur": 2.868
+  },
+  {
+   "key": "doctor",
+   "text": "But what about arthritis? One doctor cracked the knuckles on only one hand, for sixty years.",
+   "start": 27.817,
+   "dur": 4.531
+  },
+  {
+   "key": "result",
+   "text": "Neither hand got arthritis.",
+   "start": 32.469,
+   "dur": 1.358
+  },
+  {
+   "key": "end",
+   "text": "So go ahead. Crack away.",
+   "start": 33.947,
+   "dur": 1.443
+  }
+ ],
+ "total": 35.51
+}
